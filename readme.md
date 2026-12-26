@@ -9,6 +9,8 @@ I'm also not done, some descriptions are missing etc..
 
 https://rbxprotref.pages.dev/Welcome
 
+<img width="1470" height="991" alt="image" src="https://github.com/user-attachments/assets/94d03c3a-a676-4f15-bfb7-22c458dd8b2c" />
+
 # Contribution
 If you would like to contribute, feel free! 
 Please only contribute wording changes. I won't accept fully AI generated text. 
