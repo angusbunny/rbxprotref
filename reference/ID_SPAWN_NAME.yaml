@@ -1,0 +1,8 @@
+name: ID_SPAWN_NAME
+direction: C2S
+id: 0x8F
+year: "<2016"
+description: "Used to make the Client determine which SpawnLocation will be used for the Character by the SpawnLocation name lmao"
+fields:
+  - name: SpawnName
+    wire-type: VarString

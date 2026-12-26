@@ -1,0 +1,14 @@
+name: ID_PROFILER_DATA
+direction: S2C
+id: 0x9A
+year: "<2022"
+description: "TODO"
+fields:
+  - name: unk
+    wire-type: s32
+    description: Always "1"
+  - name: StringLength
+    wire-type: s32
+  - name: ProfilerDataString
+    wire-type: VarString
+    description: Compressed; Gets stored in its own file on the disk

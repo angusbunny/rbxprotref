@@ -1,0 +1,32 @@
+name: ID_CHANGE_ISR_PROPERTY
+direction: BISEXUAL
+description: "TODO"
+inferred: true
+id: 0xA1
+year: "idk"
+fields:
+  - name: StepId
+    wire-type: u32
+  - name: ObjectCount
+    wire-type: u32
+  - name: InstanceCount
+    wire-type: u16
+  - name: LodLevel
+    wire-type: u8
+  - name: DeltaTimestampId
+    wire-type: u8
+  - name: PropertyUpdates
+    array:
+      length: InstanceCount
+    fields:
+      - name: TargetInstance
+        wire-type: Instance
+      - name: ClassId
+        wire-type: u16
+      - name: DirtyProperties
+        wire-type: PropDirtySet
+      - name: unk
+        wire-type: u16
+        unk: true
+      - name: PropertyValue
+        wire-type: Value

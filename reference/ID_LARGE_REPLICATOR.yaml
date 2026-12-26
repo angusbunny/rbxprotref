@@ -1,0 +1,82 @@
+name: ID_LARGE_REPLICATOR
+inferred: true
+direction: BISEXUAL
+id: 0xA5
+year: "2025"
+description: "TODO"
+fields:
+  - name: ActionType
+    wire-type: u8
+
+  - name: TransferAsset
+    present-if: ActionType == TransferAsset(1)
+    fields:
+      - name: StreamId
+        wire-type: u8
+      - name: Index
+        wire-type: s16
+      - name: DataChunk
+        wire-type: u8
+        array:
+          length: 0x200
+  - name: SyncHeader
+    present-if: ActionType == SyncHeader(2)
+    fields:
+      - name: StreamId
+        wire-type: u8
+      - name: Flags
+        wire-type: s16
+      - name: unk
+        unk: True
+        wire-type: u64
+      - name: Asseta
+        wire-type: NetAsset
+        present-if: IsDelta flag
+      - name: unk_3
+        wire-type: UVarInt
+        present-if: IsDelta flag
+      - name: Asset
+        wire-type: NetAsset
+      - name: LrType
+        wire-type: UVarInt
+      - name: Size
+        wire-type: UVarInt
+      - name: Hash
+        wire-type: u64
+        array:
+          length: 0x10
+
+  - name: CreateAsset
+    present-if: ActionType == CreateAsset(3)
+    fields:
+      - name: StreamId
+        wire-type: u8
+      - name: NetAssetId
+        wire-type: UVarInt
+
+  - name: RemoveAsset
+    present-if: ActionType == RemoveAsset(4)
+    fields:
+      - name: StreamId
+        wire-type: u8
+      - name: NetAssetId
+        wire-type: UVarInt
+      - name: TSCycle
+        wire-type: UVarInt
+        description: "TaskScheduler cycle; i dont got the idb anymore; cant remember how i came to this conclusion (~2026february)"
+
+  - name: RequestAck
+    present-if: ActionType == RequestAck(5)
+    fields:
+      - name: StreamId
+        wire-type: u8
+      - name: NetAssetId
+        wire-type: UVarInt
+
+  - name: ReceiverAck
+    present-if: ActionType == ReceiverAck(6)
+    fields:
+      - name: StreamId
+        wire-type: u8
+      - name: NetAssetId
+        wire-type: UVarInt

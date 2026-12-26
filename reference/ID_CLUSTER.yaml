@@ -1,0 +1,53 @@
+name: ID_CLUSTER
+direction: BISEXUAL
+id: 0x8D
+year: "idk"
+description: "NetworkItem that does NOT live in the ID_DATA packet; TODO FINISHJ IM LAZY :P"
+fields:
+  - name: ClusterItem
+    fields:
+      - name: Instance
+        wire-type: Instance
+      - name: ClusterBuster
+        fields:
+          - name: ClusterItemId
+            wire-type: u8
+          - name: idk
+            present-if: ClusterItemId == 5
+            wire-type: s32
+      - name: DecompressData
+        array:
+          length: Until no data is left
+        fields:
+          - name: ChunkSizeLog2
+            wire-type: u8
+          - name: ChunkInfo
+            description: Bit-Struct; 0:4= ChunkSizeLog2 4:8=ChunkLOD
+            fields:
+              - name: 8BitIndex
+                present-if: ChunkLOD == 0
+                fields:
+                  - name: x
+                    wire-type: s8
+                  - name: y
+                    wire-type: s8
+                  - name: z
+                    wire-type: s8
+              - name: 16BitIndex
+                present-if: ChunkLOD == 1
+                fields:
+                  - name: x
+                    wire-type: s16
+                  - name: y
+                    wire-type: s16
+                  - name: z
+                    wire-type: s16
+              - name: 32BitIndex
+                present-if: ChunkLOD == 2
+                fields:
+                  - name: x
+                    wire-type: s32
+                  - name: y
+                    wire-type: s32
+                  - name: z
+                    wire-type: s32

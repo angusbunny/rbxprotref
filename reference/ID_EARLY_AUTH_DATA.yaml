@@ -1,0 +1,21 @@
+name: ID_EARLY_AUTH_DATA
+direction: C2S
+description: "Carries EarlyAuthData for RbxTransport. Roblox's RakNet fork used to send it inside the early handshake packets, Roblox didn't fork QUIC and introduced a standalone packet instead."
+inferred: true
+id: 0xA8
+year: "2025"
+fields:
+  - name: AuthVersion
+    wire-type: u8
+  - name: PreAuthBlobLength
+    wire-type: u8
+  - name: PreAuthBlob
+    wire-type: u8
+    array:
+      length: PreAuthBlobLength
+  - name: AuthBlobLength
+    wire-type: u8
+  - name: AuthBlob
+    wire-type: u8
+    array:
+      length: AuthBlobLength

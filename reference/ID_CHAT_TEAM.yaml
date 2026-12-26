@@ -1,0 +1,14 @@
+name: ID_CHAT_TEAM
+direction: BISEXUAL
+id: 0x88
+year: "<2022"
+description: 'Part of Legacy Messaging System. Message is going to be treated with the type "CHAT_TYPE_TEAM"'
+fields:
+  - name: SourcePlayer
+    wire-type: Instance
+  - name: Message
+    wire-type: VarString
+  - name: isVerifiedUserInput
+    wire-type: Bool
+  - name: isVerifiedUserInputV4
+    wire-type: Bool

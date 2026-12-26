@@ -1,0 +1,8 @@
+name: ID_SET_KICK_MESSAGE
+direction: S2C
+id: 0x98
+year: "<2022"
+description: "removed"
+fields:
+  - name: KickMessage
+    wire-type: FixedString

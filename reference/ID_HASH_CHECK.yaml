@@ -1,0 +1,10 @@
+name: ID_HASH_CHECK
+inferred: true
+direction: C2S
+id: 0xAA
+year: "2026"
+description: This packet gets appended to the end of every other Packet except the packets 0x1B and 0xA1.
+fields:
+  - name: PacketHash
+    wire-type: u32
+    description: Hashed payload of the appended to packet

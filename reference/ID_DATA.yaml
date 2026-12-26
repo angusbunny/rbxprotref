@@ -1,0 +1,344 @@
+name: ID_DATA
+direction: BISEXUAL
+id: 0x83
+year: "<2016"
+description: "Contains NetworkItems which back up several core networking parts"
+fields:
+  - name: Items
+    array:
+      length: Read Until ItemId is zero
+    fields:
+      - name: ItemId
+        wire-type: u8
+        description: NetworkItem Identifier
+
+      - name: AndroidACResponseItem
+        present-if: ItemId == AndroidACResponse(0x20)
+        fields:
+          - name: unk1
+            wire-type: u32
+          - name: DataLength
+            wire-type: u32
+          - name: Data
+            wire-type: u8
+            array:
+              length: DataLength
+            description: Encrypted Data Blob
+
+      - name: ChangeAttributeItem
+        present-if: ItemId == ChangeAttributeItem(0x15)
+        fields:
+          - name: Instance
+            wire-type: Instance
+          - name: Key
+            wire-type: VarString
+          - name: Value
+            wire-type: VarString
+
+      - name: ChangePropertyItem
+        present-if: ItemId == ChangePropertyItem(0x3)
+        fields:
+          - name: Instance
+            wire-type: Instance
+          - name: PropertyId
+            wire-type: u16
+          - name: unk
+            wire-type: Bool
+            unk: true
+          - name: Value
+            wire-type: Value
+          - name: SharedStrings
+            wire-type: SharedStrings
+
+      - name: DeleteInstanceItem
+        present-if: ItemId == DeleteInstanceItem(0x1)
+        fields:
+          - name: Instance
+            wire-type: Instance
+
+      - name: DestroyInstanceItem
+        present-if: ItemId == DestroyInstanceItem(0x1B)
+        fields:
+          - name: InstanceCount
+            wire-type: u32
+          - name: Instance
+            wire-type: Instance
+            array:
+              length: InstanceCount
+
+      - name: EventInvocationItem
+        present-if: ItemId == EventInvocationItem(0x7)
+        fields:
+          - name: Instance
+            wire-type: Instance
+          - name: NetworkEventId
+            wire-type: u16
+          - name: Arguments
+            wire-type: Value
+            array:
+              length: Argument Count of the Event
+
+      - name: IsrTimestampItem
+        present-if: ItemId == IsrTimestampItem(0x23)
+        fields:
+          - name: StepId
+            wire-type: u32
+
+      - name: JoinDataItem
+        present-if: ItemId == JoinDataItem(0xB)
+        fields:
+          - name: MetadataCount
+            wire-type: u32
+          - name: MetadataInstance
+            array:
+              length: MetadataCount
+            fields:
+              - name: Instance
+                wire-type: Instance
+                description: Not a real Instance, but carries all information to construct one
+              - name: ClassNetworkId
+                wire-type: u16
+
+              - name: PropertyGroup
+                fields:
+                  - name: DeltaNetworkId
+                    wire-type: u8
+                  - name: Value
+                    wire-type: Value
+
+              - name: ParentInstance
+                wire-type: Instance
+
+              - name: SharedStrings
+                wire-type: SharedStrings
+
+      - name: ItemTypeJoinDataV2
+        present-if: ItemId == ItemTypeJoinDataV2(0x23)
+        fields:
+          - name: Type
+            wire-type: u8
+
+          - name: MetadataHeader
+            present-if: Type != 1(SharedString)
+            fields:
+              - name: MetadataCount
+                wire-type: u32
+              - name: InvalidMetadataCount
+                wire-type: UVarInt
+              - name: InvalidRanges
+                fields:
+                  - name: Offset
+                    wire-type: UVarInt
+                  - name: Length
+                    wire-type: UVarInt
+          - name: SharedStrings
+            present-if: Type == 1(SharedString)
+            wire-type: SharedStrings
+
+          - name: MetadataInstances
+            present-if: Type == 2/3/4 (When It Contains Instances)
+            array:
+              length: MetadataCount
+            fields:
+              - name: Instance
+                fields:
+                  - name: Instance
+                    wire-type: Instance
+                    description: Not a real Instance, but carries all information to construct one
+                  - name: ClassNetworkId
+                    wire-type: u16
+
+                  - name: PropertyGroup
+                    fields:
+                      - name: DeltaNetworkId
+                        wire-type: u8
+                      - name: Value
+                        wire-type: Value
+
+                  - name: ParentInstance
+                    wire-type: Instance
+          - name: NetAssets
+            description: TODO
+            present-if: Type == 5
+            fields:
+              - name: idk
+                wire-type: u8
+                unk: true
+
+      - name: NewInstanceItem
+        present-if: ItemId == NewInstanceItem(0x2)
+        fields:
+          - name: Instance
+            wire-type: Instance
+            description: Not a real Instance, but carries all information to construct one
+          - name: ClassNetworkId
+            wire-type: u16
+
+          - name: PropertyGroup
+            fields:
+              - name: DeltaNetworkId
+                wire-type: u8
+              - name: Value
+                wire-type: Value
+
+          - name: PropertyGroupWithoutDicts
+            fields:
+              - name: DeltaNetworkId
+                wire-type: u8
+              - name: Value
+                wire-type: Value
+          - name: SharedStrings
+            wire-type: SharedStrings
+          - name: ParentInstance
+            wire-type: Instance
+
+      - name: PingBackItem
+        present-if: ItemId == PingBackItem(0x6)
+        fields:
+          - name: Flags
+            wire-type: u8
+          - name: Time
+            wire-type: u64
+          - name: FirstSerializeTime
+            wire-type: u32
+          - name: PingArrivalReadTime
+            wire-type: u32
+          - name: ReplyQueueTime
+            wire-type: u32
+          - name: PingSerializeTime
+            wire-type: u32
+          - name: LastKnownBcsQueueTime
+            wire-type: u32
+          - name: LastKnownPacketReceivedToPopTime
+            wire-type: u32
+          - name: LastKnownPacketPopToReadTime
+            wire-type: u32
+          - name: SendStats
+            wire-type: u32
+          - name: ExtraStats
+            description: Ancient AntiCheat "HackFlags" lol (pre 2016)
+            wire-type: u32
+
+      - name: PingItem
+        present-if: ItemId == PingItem(0x5)
+        fields:
+          - name: Flags
+            wire-type: u8
+          - name: Time
+            wire-type: u64
+          - name: FirstSerializeTime
+            wire-type: u32
+          - name: ClientFps
+            present-if: When C2S
+            fields:
+              - name: RenderFps
+                wire-type: float
+              - name: PhysicsFps
+                wire-type: float
+              - name: HeartbeatFps
+                wire-type: float
+
+          - name: SendStats
+            wire-type: u32
+          - name: ExtraStats
+            description: Ancient AntiCheat "HackFlags" lol (pre 2016)
+            wire-type: u32
+          - name: IsUnreliablePing
+            wire-type: u8
+          - name: meowshhh
+            present-if: flags & 4
+            wire-type: u32
+
+      - name: ResolveNewInstanceAtomicTreeItem
+        description: very weird lol
+        present-if: ItemId == ResolveNewInstanceAtomicTreeItem(0x13)
+        fields:
+          - name: Instance
+            wire-type: Instance
+            description: Not a real Instance, but carries all information to construct one
+          - name: ParentInstance
+            wire-type: Instance
+
+      - name: StreamDataInfoItem
+        description: TODO
+        present-if: ItemId == StreamDataInfoItem(0x14)
+        fields:
+          - name: HighRes
+            wire-type: Bool
+          - name: HighResolution
+            present-if: HighRes == true
+            fields:
+              - name: Bs
+                wire-type: u32
+                unk: true
+              - name: Bs
+                wire-type: u32
+                unk: true
+              - name: Bs
+                wire-type: u32
+                unk: true
+          - name: LowResolution
+            present-if: HighRes == false
+            fields:
+              - name: Bs
+                wire-type: u8
+              - name: Bs
+                wire-type: u8
+              - name: Bs
+                wire-type: u8
+                unk: true
+          - name: Bs
+            wire-type: u32
+            unk: true
+          - name: Bs
+            description: ???
+            present-if: capabilities & 2
+            wire-type: u32
+            unk: true
+
+      - name: StreamDataItem
+        description: TODO
+        present-if: ItemId == StreamDataItem(0xD)
+        fields:
+          - name: NestedJoinDataItem
+            wire-type: u8
+            description: JoinDataItem sits here; not a u8
+
+          - name: unk
+            array:
+              length: Flags 8 == 0
+            fields:
+              - name: bs
+                present-if: Flags & 0xF7
+                fields:
+                  - name: HighRes
+                    wire-type: Bool
+                  - name: HighResolution
+                    present-if: HighRes == true
+                    fields:
+                      - name: Bs
+                        wire-type: u32
+                        unk: true
+                      - name: Bs
+                        wire-type: u32
+                        unk: true
+                      - name: Bs
+                        wire-type: u32
+                        unk: true
+                  - name: LowResolution
+                    present-if: HighRes == false
+                    fields:
+                      - name: Bs
+                        wire-type: u8
+                      - name: Bs
+                        wire-type: u8
+                      - name: Bs
+                        wire-type: u8
+                        unk: true
+
+      - name: TagItem
+        description: Notifies the receiver when a specific group of Instances has been transferred, such as all initial Instances
+        present-if: ItemId == TagItem(0x10)
+        fields:
+          - name: Tag
+            wire-type: u32

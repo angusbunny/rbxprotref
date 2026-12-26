@@ -1,0 +1,14 @@
+name: ID_CHAT_PLAYER
+direction: BISEXUAL
+id: 0x8C
+year: "<2022"
+description: 'Part of Legacy Messaging System. Message is going to be treated with the type "CHAT_TYPE_WHISPER"'
+fields:
+  - name: Recipient
+    wire-type: Instance
+  - name: Message
+    wire-type: VarString
+  - name: isVerifiedUserInput
+    wire-type: Bool
+  - name: isVerifiedUserInputV4
+    wire-type: Bool

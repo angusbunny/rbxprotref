@@ -1,0 +1,169 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "name",
+        "id",
+        "year",
+        "direction"
+    ],
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Packet Name"
+        },
+        "id": {
+            "type": "integer",
+            "description": "Unique Packet Identifier"
+        },
+        "direction": {
+            "type": "string",
+            "enum": [
+                "C2S",
+                "S2C",
+                "BISEXUAL"
+            ],
+            "description": "Intended Direction"
+        },
+        "year": {
+            "type": "string",
+            "description": "The year which this Packet was implemented"
+        },
+        "description": {
+            "type": "string",
+            "description": "A brief description of the Packet"
+        },
+        "inferred": {
+            "type": "boolean",
+            "description": "If the packet name has been guessed"
+        },
+        "fields": {
+            "type": "array",
+            "items": {
+                "$ref": "#/definitions/field"
+            }
+        }
+    },
+    "definitions": {
+        "field": {
+            "type": "object",
+            "defaultSnippets": [
+                {
+                    "label": "New field",
+                    "body": {
+                        "name": "${1:FieldName}",
+                        "wire-type": "${2|u64,u32,u16,u8,s64,s32,s16,s8,float,double,Bool,SVarInt32,UVarInt32,SVarInt,UVarInt,VarString,FixedString,Instance,PropDirtySet,Value,NetAsset,SharedStrings,CFrame,Vector2,Vector3|}"
+                    }
+                },
+                {
+                    "label": "New struct array",
+                    "body": {
+                        "name": "${1:FieldName}",
+                        "array": {
+                            "length": "${2:CountField}"
+                        },
+                        "fields": [
+                            {
+                                "name": "${3:FieldName}",
+                                "wire-type": "${4|u64,u32,u16,u8,s64,s32,s16,s8,float,double,Bool,SVarInt32,UVarInt32,SVarInt,UVarInt,VarString,FixedString,Instance,PropDirtySet,Value,NetAsset,SharedStrings,CFrame,Vector2,Vector3|}"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "additionalProperties": false,
+            "required": [
+                "name"
+            ],
+            "oneOf": [
+                {
+                    "required": [
+                        "wire-type"
+                    ]
+                },
+                {
+                    "required": [
+                        "fields"
+                    ]
+                }
+            ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Field Name"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What this field represents"
+                },
+                "present-if": {
+                    "type": "string",
+                    "description": "The condition for the field to be on the wire (non-zero)"
+                },
+                "array": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "length"
+                    ],
+                    "properties": {
+                        "length": {
+                            "type": [
+                                "integer",
+                                "string"
+                            ],
+                            "description": "Static Number or a description about how the length gets computed"
+                        }
+                    }
+                },
+                "fields": {
+                    "type": "array",
+                    "description": "The fields if the field is a struct",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/definitions/field"
+                    }
+                },
+                "removed": {
+                    "type": "boolean"
+                },
+                "wire-type": {
+                    "type": "string",
+                    "enum": [
+                        "u64",
+                        "u32",
+                        "u16",
+                        "u8",
+                        "s64",
+                        "s32",
+                        "s16",
+                        "s8",
+                        "float",
+                        "double",
+                        "Bool",
+                        "SVarInt32",
+                        "UVarInt32",
+                        "SVarInt",
+                        "UVarInt",
+                        "VarString",
+                        "FixedString",
+                        "Instance",
+                        "PropDirtySet",
+                        "Value",
+                        "NetAsset",
+                        "SharedStrings",
+                        "CFrame",
+                        "Vector2",
+                        "Vector3"
+                    ],
+                    "description": "Wire encoding of the field"
+                },
+                "unk": {
+                    "type": "boolean",
+                    "description": "True if the purpose of this field is not yet known"
+                }
+            }
+        }
+    }
+}

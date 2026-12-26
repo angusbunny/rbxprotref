@@ -1,0 +1,5 @@
+name: ID_PROTOCOL_MISMATCH
+direction: S2C
+id: 0x8E
+year: "2016??"
+description: "Empty Packet used to tell the client their RakNet protocol version mismatches the expected one"

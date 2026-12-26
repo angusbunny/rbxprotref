@@ -1,0 +1,22 @@
+name: ID_TIMESTAMP
+direction: BISEXUAL
+id: 0x1B
+year: "<2016"
+description: "Legacy TODO"
+fields:
+  - name: pussy
+    wire-type: u64
+  - name: poop
+    wire-type: Bool
+    present-if: capabilities & 0x2000000
+  - name: bussy
+    wire-type: u64
+  - name: poop
+    wire-type: Bool
+    present-if: capabilities & 0x2000000 == 0
+
+  - name: EncapsulatedPacket
+    wire-type: u8
+    array:
+      length: Until End
+    description: Another packet is nested here, usually ID_PHYSICS

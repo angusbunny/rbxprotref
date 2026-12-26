@@ -1,0 +1,11 @@
+name: ID_REQUEST_STATS
+direction: C2S
+id: 0x96
+year: "<2022"
+description: "Toggles the SendStats Job which will send ServerSide statistics about various Systems which can be selected using the Version. Edit rights are required"
+fields:
+  - name: HasVersion
+    wire-type: Bool
+  - name: Version
+    wire-type: s32
+    present-if: HasVersion

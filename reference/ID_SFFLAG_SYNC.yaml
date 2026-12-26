@@ -1,0 +1,16 @@
+name: ID_SFFLAG_SYNC
+direction: S2C
+id: 0x93
+year: "<2022"
+description: "Sends the client the synchronized Fast Flags"
+fields:
+  - name: SFFlagCount
+    wire-type: u16
+  - name: SFFlags
+    array:
+      length: SFFlagCount
+    fields:
+      - name: Key
+        wire-type: FixedString
+      - name: Value
+        wire-type: FixedString

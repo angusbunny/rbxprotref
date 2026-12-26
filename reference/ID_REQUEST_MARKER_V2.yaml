@@ -1,0 +1,9 @@
+name: ID_REQUEST_MARKER_V2
+direction: BISEXUAL
+inferred: true
+id: 0xAB
+year: "2026"
+description: "Used to make the Recipient send a MarkerItem with any Id back. (Just like ID_REQUEST_MARKER..?)"
+fields:
+  - name: MarkerId
+    wire-type: u32

@@ -1,0 +1,36 @@
+name: ID_SET_GLOBALS
+direction: S2C
+id: 0x81
+year: "<2022"
+description: "Synchronizes the client with the game state and containers"
+fields:
+  - name: StreamingEnabled
+    wire-type: Bool
+  - name: ThirdPartyAssetAllowed
+    wire-type: Bool
+  - name: ThirdPartyPurchaseAllowed
+    wire-type: Bool
+  - name: ThirdPartyTeleportAllowed
+    wire-type: Bool
+  - name: unk1
+    present-if: capabilities % 0x10
+    wire-type: Bool
+  - name: AutoSpawnCharacter
+    wire-type: Bool
+  - name: LocalPeerId
+    wire-type: UVarInt
+  - name: TopContainerCount
+    wire-type: UVarInt
+  - name: Containers
+    array:
+      length: TopContainerCount
+    fields:
+      - name: Guid
+        wire-type: Instance
+        description: Not a real Instance, but carries all information to construct one
+      - name: ClassId
+        wire-type: u16
+      - name: ListenToChanges
+        wire-type: Bool
+      - name: ReplicateChildren
+        wire-type: Bool

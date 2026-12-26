@@ -1,0 +1,16 @@
+name: ID_REQUEST_PROFILER_DATA
+direction: C2S
+id: 0x99
+year: "<2022"
+description: ""
+fields:
+  - name: Variant
+    wire-type: s32
+  - name: FrameRate
+    wire-type: s32
+  - name: CaptureTime
+    wire-type: s32
+  - name: CaptureAllGroups
+    wire-type: Bool
+    present-if: "Variant == 2"
+    description: "When disabled, the Profiler won't capture anything from the LuaBridge group"

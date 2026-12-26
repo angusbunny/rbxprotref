@@ -1,0 +1,11 @@
+name: ID_REQUEST_SERVER_SCRIPT_PROFILING
+direction: C2S
+id: 0x9E
+year: "<2022"
+description: "removed"
+fields:
+  - name: Version
+    wire-type: s32
+  - name: ProfileScripts
+    present-if: Version == 1
+    wire-type: Bool

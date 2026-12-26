@@ -1,0 +1,12 @@
+name: ID_DYN_LUA_CHALLENGE
+direction: C2S
+id: 0x9B
+year: "idk"
+description: "Security Lua Challenge for the Client"
+fields:
+  - name: Key
+    wire-type: u32
+  - name: Challenge
+    wire-type: u32
+  - name: Bytecode
+    wire-type: FixedString

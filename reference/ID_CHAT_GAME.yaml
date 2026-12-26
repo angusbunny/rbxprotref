@@ -1,0 +1,12 @@
+name: ID_CHAT_GAME
+direction: BISEXUAL
+id: 0x8B
+year: "<2022"
+description: 'Part of Legacy Messaging System. Message is going to be treated with the type "CHAT_TYPE_GAME"'
+fields:
+  - name: Message
+    wire-type: VarString
+  - name: isVerifiedUserInput
+    wire-type: Bool
+  - name: isVerifiedUserInputV4
+    wire-type: Bool

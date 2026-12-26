@@ -1,0 +1,57 @@
+name: ID_PROTOCOL_SYNC
+direction: C2S
+id: 0x90
+year: "maybe 2018"
+description: "Part of the joining procedure to verify whether the Client is updated and to transmit User essential Data"
+fields:
+  - name: unk1
+    unk: true
+    wire-type: u8
+  - name: ProtocolVersion
+    wire-type: u32
+  - name: LuauMin
+    wire-type: u8
+  - name: LuauMax
+    wire-type: u8
+    present-if: "Capability & 0x100000"
+    description: "Maximal Luau Bytecode Version The Client Supports"
+  - name: SycnedFFlags
+    wire-type: u16
+  - name: FFlagName
+    wire-type: VarString
+    array:
+      length: '"SyncedFFlags"'
+  - name: PlayerJoinInfoTable
+    wire-type: VarString
+    description: "Holds player data such as the Username"
+  - name: VersionKey
+    wire-type: u32
+  - name: VersionKey
+    wire-type: u32
+    present-if: "VersionKey & 0xC"
+  - name: ProductKey
+    wire-type: u32
+  - name: VersionKey
+    wire-type: u32
+    present-if: "VersionKey & 0x50"
+  - name: PlatformKey
+    wire-type: u32
+  - name: VersionKey
+    wire-type: u32
+    present-if: "VersionKey & 0xA0"
+  - name: ChecksumKey2
+    wire-type: u32
+  - name: VersionKey
+    wire-type: u32
+    present-if: "VersionKey & 0x900"
+  - name: RegionKey
+    wire-type: u32
+
+  # Following fields are 2026 anti-headless-client additions lmao
+  - name: PlaceIdUserIdHash
+    wire-type: u32
+  - name: PlaceIdUserIdExtra
+    wire-type: u8
+  - name: PlaceIdUserIdHash2
+    wire-type: u32
+    description: 'Arithmentically adjusted "PlaceidUserIdHash"'

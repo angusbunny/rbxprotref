@@ -1,0 +1,17 @@
+name: ID_PHYSICS_TOUCHES
+direction: BISEXUAL
+id: 0x86
+year: "<2016"
+description: "TODO"
+fields:
+  - name: Touches
+    array:
+      length: Until BasePart is empty
+    fields:
+      - name: BasePart1
+        wire-type: Instance
+      - name: BasePart2
+        wire-type: Instance
+      - name: TouchKind
+        wire-type: u8
+        description: which signals get invoked? like .touched only or only .touchended or both etc

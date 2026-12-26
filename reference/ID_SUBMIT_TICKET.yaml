@@ -1,0 +1,33 @@
+name: ID_SUBMIT_TICKET
+direction: C2S
+id: 0x8A
+year: "2018"
+fields:
+  - name: UserId
+    wire-type: SVarInt
+  - name: Ticket
+    wire-type: VarString
+  - name: ProtocolVersion
+    wire-type: u32
+  - name: EncodedVersionKey
+    wire-type: VarString
+  - name: Platform
+    wire-type: VarString
+  - name: SubPlatform
+    wire-type: VarString
+    description: "Variation of the Platform. E.g. AndroidTV, GooglePixel"
+  - name: TicketHash
+    wire-type: SVarInt32
+    description: "Hash of the Ticket"
+  - name: TicketHashExtra
+    wire-type: SVarInt32
+    description: 'Arithmetically transformed "TicketHash"'
+  - name: unk1
+    unk: true
+    wire-type: VarString
+    description: "Appears to be some deprecated Android-Only field for Android-Specific data"
+  - name: SessionId
+    wire-type: VarString
+  - name: ModBase
+    wire-type: u32
+    description: "Lower 32 bits of the Module Base on windows. Any other platform has the hardcoded value 0xC001CAFE"

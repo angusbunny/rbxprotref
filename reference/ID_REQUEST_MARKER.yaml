@@ -1,0 +1,8 @@
+name: ID_REQUEST_MARKER
+direction: BISEXUAL
+id: 0x84
+year: "idk"
+description: "Used to make the Recipient send a MarkerItem with any Id back."
+fields:
+  - name: MarkerId
+    wire-type: u32

@@ -1,0 +1,232 @@
+:root {
+  --background: #141518;
+  --background: linear-gradient(314deg, rgba(14, 16, 18) 40%, rgb(22, 22, 26) 100%);
+
+  --foreground: #1C1E23;
+  --edge: #424242;
+  --text: #e5e7ec;
+  /*--text: #FFFFFF;*/
+  --text-secondary: #AAAAAA;
+
+  --border-small: 14px;
+  --border-medium: 16px;
+
+  --font-tiny: 12px;
+  --font-nigga: 14px;
+  --font-small: 16px;
+  --font-medium: 24px;
+  --font-huge: 32px
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+
+#app {}
+
+h1 {
+  margin: 0;
+}
+
+h2 {
+  margin: 0;
+  font-size: var(--font-medium);
+}
+
+p {
+  margin: 0;
+}
+
+hr {
+  margin: 0;
+  border-width: 0px;
+  border-top: 1px solid var(--edge);
+}
+
+hr.rounded {
+  border-top: 8px solid #bbb;
+  border-radius: 5px;
+}
+
+button {
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.div-scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+  scrollbar-gutter: stable;
+}
+
+.collapse-btn {
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  height: 1.5em;
+  width: 1.5em;
+}
+
+.collapse-btn:hover {
+  color: var(--text);
+}
+
+.icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: currentcolor;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--edge);
+  margin: 0;
+}
+
+.surface {
+  background-color: var(--foreground);
+  border-radius: var(--border-medium);
+  border: 1px solid var(--edge);
+}
+
+.router-link {
+  text-decoration-line: underline blink;
+}
+
+.router-link:hover {
+  text-decoration-line: none
+}
+
+[data-kind="varint"] {
+  color: #9934ff;
+  font-weight: bold;
+}
+
+[data-kind="varstring"] {
+  color: #ff9932;
+  font-weight: bold;
+}
+
+[data-kind="fixedstring"] {
+  color: #db832b;
+  font-weight: bold;
+}
+
+[data-kind="u64"] {
+  color: #0077ff;
+  font-weight: bold;
+}
+
+[data-kind="u32"] {
+  color: #268bff;
+  font-weight: bold;
+}
+
+[data-kind="u16"] {
+  color: #4da0ff;
+  font-weight: bold;
+}
+
+[data-kind="u8"] {
+  color: #73b4ff;
+  font-weight: bold;
+}
+
+[data-kind="struct"] {
+  color: #ffb86c;
+  font-weight: bold;
+}
+
+[data-kind="bool"] {
+  color: #d22a7e;
+  font-weight: bold;
+}
+
+[data-kind="float"] {
+  color: #d311d3;
+  font-weight: bold;
+}
+
+[data-kind="instance"] {
+  color: #5bff32;
+  font-weight: bold;
+}
+
+[data-kind="value"] {
+  color: #4ed92b;
+  font-weight: bold;
+}
+
+[data-kind="propdirtyset"] {
+  color: #26c035;
+  font-weight: bold;
+}
+
+[data-kind="sharedstrings"] {
+  color: #379a1e;
+  font-weight: bold;
+}
+
+[data-kind="cframe"] {
+  color: #529a1e;
+  font-weight: bold;
+}
+
+[data-kind="vector2"] {
+  color: #7bc026;
+  font-weight: bold;
+}
+
+[data-kind="vector3"] {
+  color: #9fc026;
+  font-weight: bold;
+}
+
+
+.pill-rounded-div {
+  border-radius: var(--border-small);
+  padding: 0.25em 0.5em 0.25em 0.5em;
+  font-size: 0.8em;
+}
+
+.list-field-attribute {
+  padding: 2px 8px 2px 8px;
+  font-size: 10px;
+  font-weight: bold;
+  text-wrap-mode: nowrap;
+}
+
+.attribute-condition {
+  color: #d7e469;
+}
+
+.attribute-description {
+  color: #e469cf;
+}
+
+.attribute-fieldcount {
+  color: #f59300;
+}
+
+.attribute-unk {
+  font-weight: 500;
+}
+
+.attribute-removed {
+  color: #ff2828;
+}

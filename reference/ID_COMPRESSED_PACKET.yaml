@@ -1,0 +1,15 @@
+name: ID_COMPRESSED_PACKET
+direction: BISEXUAL
+description: "TODO"
+inferred: true
+id: 0xA9
+year: "2025"
+fields:
+  - name: RawPacketSize
+    wire-type: UVarInt32
+  - name: Payload
+    wire-type: u8
+    array:
+      length: PacketSize - 3(Packet Id + PayloadHash)
+  - name: PayloadHash
+    wire-type: u16

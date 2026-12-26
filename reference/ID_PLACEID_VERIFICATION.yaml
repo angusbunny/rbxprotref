@@ -1,0 +1,9 @@
+name: ID_PLACEID_VERIFICATION
+direction: C2S
+id: 0x92
+year: "idk"
+description: "Sends the server a value that is used to check whether the client has been tampered with. Used to be unused until Roblox started taking action against headless clients in 2026 which now results in a kick for an invalid value"
+fields:
+  - name: VersionKeysMix
+    wire-type: SVarInt
+    description: "Computed using kChecksumKey2, kPlatformKey and some constant that changes each build"

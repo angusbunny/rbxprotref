@@ -1,0 +1,86 @@
+name: ID_PROCESS_INPUTS
+direction: BISEXUAL
+inferred: true
+id: 0xA6
+year: "2025"
+description: "TODO"
+fields:
+  - name: InputFrameCount
+    wire-type: u8
+  - name: CameraReplication
+    present-if: capabilities & 0x1000000000000 # WRONG TODO CHANGE
+    fields:
+      - name: ScratchVersion
+        wire-type: u8
+      - name: flags
+        wire-type: u8
+      - name: probablycameracframeidk
+        wire-type: CFrame
+      - name: RequestedTool
+        present-if: flags & 1
+        wire-type: Instance
+      - name: RequestedSeat
+        present-if: flags & 2
+        wire-type: Instance
+
+  - name: InputFrames
+    array:
+      length: InputFrameCount
+    fields:
+      - name: ClientStep
+        wire-type: s32
+      - name: Step
+        wire-type: s32
+      - name: poop
+        present-if: capabilities & 0x400000000("InputLatencyEnabled")
+        wire-type: u8
+
+      - name: ActionInputCount
+        wire-type: u8
+      - name: ActionInputs
+        array:
+          length: ActionInputCount
+        fields:
+          - name: InputAction
+            wire-type: Instance
+          - name: ActionType
+            wire-type: u8
+
+          - name: Bool
+            present-if: ActionType == 0
+            wire-type: Bool
+          - name: Direction1D
+            present-if: ActionType == 1
+            wire-type: float
+          - name: Direction2D
+            present-if: ActionType == 2
+            wire-type: Vector3
+          - name: Direction3D
+            present-if: ActionType == 3
+            wire-type: Vector3
+          - name: ViewportPosition
+            present-if: ActionType == 4
+            wire-type: Vector2
+
+      - name: ControlStates
+        present-if: capabilities & 0x40000000000000(ControlStateEnabled)
+        removed: true
+        fields:
+          - name: ControlStateCount
+            wire-type: u8
+          - name: ControlStates
+            array:
+              length: ControlStateCount
+            fields:
+              - name: PlayerControlState
+                wire-type: Instance
+              - name: NetVersion
+                wire-type: s32
+              - name: SchemaSize
+                wire-type: u16
+                description: DOESNT RESPECT ENDIANNES! stupid roblox
+              - name: SchemaData
+                wire-type: u8
+                array:
+                  length: SchemaSize
+                description: TODO reverse :p

@@ -1,0 +1,92 @@
+name: ID_PHYSICS
+direction: BISEXUAL
+id: 0x85
+year: "<2016"
+description: "Legacy TODO"
+fields:
+  - name: penjis
+    array:
+      length: as soon RootPart is null
+    fields:
+      - name: RootPart
+        wire-type: Instance
+      - name: HasTrackerData
+        wire-type: Bool
+      - name: TrackerData
+        fields:
+          - name: BsCount
+            wire-type: u16
+          - name: Bs
+            array:
+              length: BsCount
+            fields:
+              - name: HumanoidInstance
+                wire-type: Instance
+              - name: TrackerDataSize
+                wire-type: u16
+
+      - name: HasMechanism
+        wire-type: Bool
+      - name: Mechanism
+        present-if: HasMechanism
+        fields:
+          - name: HumanoidState
+            wire-type: u8
+          - name: Assembly
+            fields:
+              - name: NumMotors
+                wire-type: UVarInt
+              - name: cf
+                wire-type: CFrame
+                array:
+                  length: NumMotors
+
+              - name: ServerPhysicData
+                present-if: Server Only
+                fields:
+                  # maybe make this it's own wire-type ?
+                  - name: PV
+                    fields:
+                      - name: Flags
+                        wire-type: u8
+                      - name: Position
+                        wire-type: CFrame
+                      - name: Velocity
+                        wire-type: Vector3
+
+                  # theres also a branch that "discards" this data but it should malfunction lol (isServer == 0)
+                  - name: RepRootPart
+                    present-if: capabilities & 0x200000000000
+                    wire-type: Instance
+                  - name: SendIndex
+                    present-if: (capabilities & 0x200000000000) == 0
+                    wire-type: u8
+
+              - name: FrameBuffers
+                present-if: Client Only
+                fields:
+                  - name: count
+                    wire-type: u8
+                  - name: FrameBuffer
+                    array:
+                      length: count
+                    fields:
+                      - name: Time
+                        wire-type: float
+
+                      # maybe make this it's own wire-type?
+                      - name: PV
+                        fields:
+                          - name: Flags
+                            wire-type: u8
+                          - name: Position
+                            wire-type: CFrame
+                          - name: Velocity
+                            wire-type: Vector3
+
+                      - name: RepRootPart
+                        present-if: capabilities & 0x200000000000
+                        wire-type: Instance
+                      - name: SendIndex
+                        present-if: (capabilities & 0x200000000000) == 0
+                        wire-type: u8

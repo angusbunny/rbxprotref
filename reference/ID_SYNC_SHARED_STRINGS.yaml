@@ -1,0 +1,36 @@
+name: ID_SYNC_SHARED_STRINGS
+direction: BISEXUAL
+description: "TODO"
+inferred: true
+id: 0xA7
+year: "2025"
+fields:
+  - name: MixedHash
+    present-if: capabilities & 0x20
+    fields:
+      - name: SharedStringCount
+        wire-type: u16
+      - name: SharedStrings
+        array:
+          length: SharedStringCount
+        fields:
+          - name: Type
+            wire-type: u8
+          - name: NetAssetId
+            wire-type: u64
+            present-if: Type == 1
+          - name: SharedStringHash
+            wire-type: u8
+            array:
+              length: 16
+            present-if: Type == 0
+  - name: SharedStringHash
+    present-if: capabilities & 0x20 == 0
+    fields:
+      - name: SharedStringCount
+        wire-type: u16
+      - name: SharedStringHash
+        wire-type: u8
+        array:
+          length: 16
+        present-if: Type == 0

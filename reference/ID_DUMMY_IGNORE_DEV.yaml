@@ -1,0 +1,48 @@
+name: ID_DUMMY_IGNORE_DEV
+direction: BISEXUAL
+id: 0x666
+year: "idk"
+description: "Deprecated"
+fields:
+  - name: FieldName
+    wire-type: u64
+  - name: FieldName
+    wire-type: u32
+  - name: FieldName
+    wire-type: u16
+  - name: FieldName
+    wire-type: u8
+  - name: FieldName
+    wire-type: s64
+  - name: FieldName
+    wire-type: s32
+  - name: FieldName
+    wire-type: s16
+  - name: FieldName
+    wire-type: s8
+  - name: FieldName
+    wire-type: VarString
+  - name: FieldName
+    wire-type: FixedString
+  - name: FieldName
+    wire-type: SVarInt
+  - name: FieldName
+    wire-type: SVarInt32
+  - name: FieldName
+    wire-type: Bool
+  - name: FieldName
+    wire-type: float
+  - name: FieldName
+    wire-type: Value
+  - name: FieldName
+    wire-type: Instance
+  - name: FieldName
+    wire-type: PropDirtySet
+  - name: FieldName
+    wire-type: SharedStrings
+  - name: FieldName
+    wire-type: CFrame
+  - name: FieldName
+    wire-type: Vector2
+  - name: FieldName
+    wire-type: Vector3

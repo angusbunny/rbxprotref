@@ -1,0 +1,11 @@
+name: ID_REPORT_ABUSE
+direction: C2S
+id: 0x89
+year: "<2022"
+description: "TODO"
+fields:
+  - name: AllegedAbuserId
+    wire-type: SVarInt
+  - name: ScreenshotGuid
+    wire-type: VarString
+    present-if: If data is left and AbuseReportScreenshot fflag is enabled

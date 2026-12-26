@@ -1,0 +1,22 @@
+name: ID_EXT_ANTICHEAT
+direction: BISEXUAL
+id: 0x9C
+year: "idk"
+description: "Deprecated"
+fields:
+  - name: Version
+    wire-type: u8
+  - name: bs
+    present-if: Version < 3
+    fields:
+      - name: unk
+        wire-type: u32
+      - name: Payload
+        present-if: Version != 0
+        fields:
+          - name: DataLength
+            wire-type: u16
+          - name: Data
+            wire-type: u8
+            array:
+              length: DataLength

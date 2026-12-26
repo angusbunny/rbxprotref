@@ -1,0 +1,123 @@
+name: ID_SCHEMA_SYNC_V2
+direction: S2C
+id: 0x97
+year: "idk"
+description: "TODO"
+fields:
+  - name: DictionaryVersion
+    wire-type: SVarInt
+  - name: unk
+    wire-type: u64
+  - name: EnumCount
+    wire-type: UVarInt
+  - name: Enums
+    array:
+      length: EnumCount
+    fields:
+      - name: EnumName
+        wire-type: VarString
+      - name: NetworkFormat
+        wire-type: u8
+  - name: ClassCount
+    wire-type: UVarInt
+  - name: PropertyCount
+    wire-type: UVarInt
+  - name: EventCount
+    wire-type: UVarInt
+  - name: Classes
+    array:
+      length: ClassCount
+    fields:
+      - name: Name
+        wire-type: VarString
+      - name: MemberCount
+        wire-type: UVarInt
+      - name: Member
+        array:
+          length: MemberCount
+        fields:
+          - name: Name
+            wire-type: VarString
+          - name: NetworkFormat
+            wire-type: u8
+          - name: OptionalEnumId
+            present-if: "NetworkFormat == 7(Enum)"
+            wire-type: u16
+          - name: NetAssetRefId # Not 100% sure but it is NetAssetRef related
+            wire-type: UVarInt
+            present-if: "NetworkFormat == 60(NetAssetRef)"
+      - name: unk
+        wire-type: u16
+      - name: EventCount
+        wire-type: UVarInt
+      - name: Member
+        array:
+          length: EventCount
+        fields:
+          - name: Name
+            wire-type: VarString
+          - name: ArgumentCount
+            wire-type: u64
+          - name: ArgumentFormats
+            array:
+              length: ArgumentCount
+            fields:
+              - name: NetworkFormat
+                wire-type: u8
+              - name: unk
+                wire-type: u16
+                unk: true
+
+  # We can't really represent the actual layout 1/1 due to our yaml scheme
+  # Roblox checks after each chunk of data if theres still data left to read until theres nothing
+  # I've marked the seperation those chunks ;3
+
+  #----------------------------
+  - name: ContentIdPrefixCount
+    wire-type: UVarInt
+  - name: ContentIdPrefix
+    wire-type: VarString
+    array:
+      length: ContentIdPrefixCount
+  #----------------------------
+  - name: DictionaryLength
+    wire-type: UVarInt
+  - name: FixedDictionaryString
+    wire-type: VarString
+    array:
+      length: DictionaryLength
+  #----------------------------
+  - name: ISRClassCount
+    wire-type: UVarInt
+  - name: ContentIdPrefix
+    array:
+      length: ISRClassCount
+    fields:
+      - name: ClassId
+        wire-type: u32
+      - name: ISRPropertyCount
+        wire-type: u32
+      - name: ISRProperties
+        wire-type: u32
+        array:
+          length: ISRPropertyCount
+  #----------------------------
+  - name: LrTypeCount
+    wire-type: UVarInt
+  - name: LrTypes
+    array:
+      length: LrTypeCount
+    fields:
+      - name: unk1
+        wire-type: UVarInt
+        unk: true
+      - name: unk2
+        wire-type: UVarInt
+        unk: true
+      - name: unk3
+        wire-type: UVarInt
+        unk: true
+      - name: unk4
+        wire-type: UVarInt
+        present-if: unk3
+        unk: true
