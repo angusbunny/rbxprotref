@@ -7,6 +7,8 @@ The website itself is 99% handwritten and is also my first proper website. Don't
 
 I'm also not done, some descriptions are missing etc.
 
+https://rbxprotref.pages.dev/Welcome
+
 # Contribution
 If you would like to contribute, feel free! 
 Please only contribute wording changes. I won't accept fully AI generated text. 

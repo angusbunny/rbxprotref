@@ -43,7 +43,7 @@ export interface Packet {
 }
 
 
-const modules = import.meta.glob('@reference/*.yaml', 
+const modules = import.meta.glob(['@reference/*.yaml','!@reference/ID_DUMMY_IGNORE_DEV.yaml'], 
   { eager: true, 
     import: 'default' 
   }) as Record<string, RawPacket>

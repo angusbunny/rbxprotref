@@ -2,7 +2,7 @@ name: ID_DUMMY_IGNORE_DEV
 direction: BISEXUAL
 id: 0x666
 year: "idk"
-description: "Deprecated"
+description: "u shouldnt be seeing this! i use it for testing the theme c:"
 fields:
   - name: FieldName
     wire-type: u64
