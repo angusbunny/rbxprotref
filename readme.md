@@ -5,7 +5,7 @@ I don't really speak English very well, but I've tried my best and used AI for a
 
 The website itself is 99% handwritten and is also my first proper website. Don't mind the dirty code, aslong it works, it's fine c: 
 
-I'm also not done, some descriptions are missing etc.
+I'm also not done, some descriptions are missing etc..
 
 https://rbxprotref.pages.dev/Welcome
 
